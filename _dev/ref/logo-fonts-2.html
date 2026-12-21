@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLSide 로고 글꼴 5번 두께 비교</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cinzel:wght@600;700&family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Noto Sans KR',sans-serif;background:#FBFBF9;color:#091428;padding:56px 48px 80px}
+header{max-width:1200px;margin:0 auto 40px}
+header h1{font-family:'Noto Serif KR',serif;font-size:32px;font-weight:700}
+header p{color:#5a6273;margin-top:10px;line-height:1.7}
+.row{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:260px 1fr;gap:32px;padding:28px 0;border-top:1px solid #D0D3D4}
+.row.cur .meta{opacity:.75}
+.meta .n{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:#CBA358;color:#091428;font-weight:700;font-size:14px}
+.meta h2{font-size:19px;margin-top:10px}
+.meta p{color:#5a6273;font-size:14px;line-height:1.7;margin-top:6px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.p{padding:30px 28px;display:flex;flex-direction:column;gap:22px;justify-content:center;min-height:190px}
+.navy{background:#091428;color:#FBFBF9}
+.ivory{background:#F3F1EA;color:#091428;border:1px solid #E6E2D6}
+.lk{display:flex;align-items:center;gap:12px}
+.lk.big img{height:58px}.lk.big b{font-size:44px;line-height:1}
+.lk.sm img{height:34px}.lk.sm b{font-size:24px;line-height:1}
+.lk.sm{opacity:.95}
+@media (max-width:900px){body{padding:32px 18px}.row{grid-template-columns:1fr}.panels{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>5번 Marcellus 두께 비교</h1><p>Marcellus는 원래 굵기가 한 가지뿐이라, 글자 둘레에 선을 덧대 두께를 세 단계로 키워 봤습니다. 아래에는 비슷한 느낌에 굵기를 고를 수 있는 Cinzel도 함께 넣었습니다.<br>위는 큰 크기, 아래는 실제 헤더 크기입니다. 왼쪽은 네이비, 오른쪽은 아이보리 배경입니다.</p></header>
+<section class="row cur">
+  <div class="meta"><span class="n">5</span><h2>Marcellus 원래 두께 (비교용)</h2><p>지난번 5번 그대로입니다.</p></div>
+  <div class="panels">
+    <div class="p navy"><div class="lk big"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.04em;-webkit-text-stroke:0 currentColor;paint-order:stroke fill">CLSide</b></div><div class="lk sm"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.04em;-webkit-text-stroke:0 currentColor;paint-order:stroke fill">CLSide</b></div></div>
+    <div class="p ivory"><div class="lk big"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.04em;-webkit-text-stroke:0 currentColor;paint-order:stroke fill">CLSide</b></div><div class="lk sm"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.04em;-webkit-text-stroke:0 currentColor;paint-order:stroke fill">CLSide</b></div></div>
+  </div>
+</section>
+<section class="row">
+  <div class="meta"><span class="n">5-1</span><h2>Marcellus 조금 두껍게</h2><p>획 둘레에 얇은 선을 덧대 살짝 굵게 했습니다.</p></div>
+  <div class="panels">
+    <div class="p navy"><div class="lk big"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.045em;-webkit-text-stroke:.014em currentColor;paint-order:stroke fill">CLSide</b></div><div class="lk sm"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.045em;-webkit-text-stroke:.014em currentColor;paint-order:stroke fill">CLSide</b></div></div>
+    <div class="p ivory"><div class="lk big"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.045em;-webkit-text-stroke:.014em currentColor;paint-order:stroke fill">CLSide</b></div><div class="lk sm"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.045em;-webkit-text-stroke:.014em currentColor;paint-order:stroke fill">CLSide</b></div></div>
+  </div>
+</section>
+<section class="row">
+  <div class="meta"><span class="n">5-2</span><h2>Marcellus 중간 두께</h2><p>헤더 크기에서도 또렷하게 보이는 정도입니다.</p></div>
+  <div class="panels">
+    <div class="p navy"><div class="lk big"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.05em;-webkit-text-stroke:.026em currentColor;paint-order:stroke fill">CLSide</b></div><div class="lk sm"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.05em;-webkit-text-stroke:.026em currentColor;paint-order:stroke fill">CLSide</b></div></div>
+    <div class="p ivory"><div class="lk big"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.05em;-webkit-text-stroke:.026em currentColor;paint-order:stroke fill">CLSide</b></div><div class="lk sm"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.05em;-webkit-text-stroke:.026em currentColor;paint-order:stroke fill">CLSide</b></div></div>
+  </div>
+</section>
+<section class="row">
+  <div class="meta"><span class="n">5-3</span><h2>Marcellus 많이 두껍게</h2><p>볼드에 가까운 두께입니다. 글자 사이도 조금 넓혔습니다.</p></div>
+  <div class="panels">
+    <div class="p navy"><div class="lk big"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.055em;-webkit-text-stroke:.04em currentColor;paint-order:stroke fill">CLSide</b></div><div class="lk sm"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.055em;-webkit-text-stroke:.04em currentColor;paint-order:stroke fill">CLSide</b></div></div>
+    <div class="p ivory"><div class="lk big"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.055em;-webkit-text-stroke:.04em currentColor;paint-order:stroke fill">CLSide</b></div><div class="lk sm"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:.055em;-webkit-text-stroke:.04em currentColor;paint-order:stroke fill">CLSide</b></div></div>
+  </div>
+</section>
+<section class="row">
+  <div class="meta"><span class="n">A</span><h2>Cinzel 600 (대안)</h2><p>Marcellus처럼 로마 비문 느낌인데 굵기를 고를 수 있습니다. 소문자 자리가 작은 대문자로 나와서 CLSIDE처럼 보입니다.</p></div>
+  <div class="panels">
+    <div class="p navy"><div class="lk big"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Cinzel',serif;font-weight:600;letter-spacing:.04em;-webkit-text-stroke:0 currentColor;paint-order:stroke fill">CLSide</b></div><div class="lk sm"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Cinzel',serif;font-weight:600;letter-spacing:.04em;-webkit-text-stroke:0 currentColor;paint-order:stroke fill">CLSide</b></div></div>
+    <div class="p ivory"><div class="lk big"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Cinzel',serif;font-weight:600;letter-spacing:.04em;-webkit-text-stroke:0 currentColor;paint-order:stroke fill">CLSide</b></div><div class="lk sm"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Cinzel',serif;font-weight:600;letter-spacing:.04em;-webkit-text-stroke:0 currentColor;paint-order:stroke fill">CLSide</b></div></div>
+  </div>
+</section>
+<section class="row">
+  <div class="meta"><span class="n">B</span><h2>Cinzel 700 (대안)</h2><p>Cinzel의 굵은 버전입니다.</p></div>
+  <div class="panels">
+    <div class="p navy"><div class="lk big"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Cinzel',serif;font-weight:700;letter-spacing:.04em;-webkit-text-stroke:0 currentColor;paint-order:stroke fill">CLSide</b></div><div class="lk sm"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Cinzel',serif;font-weight:700;letter-spacing:.04em;-webkit-text-stroke:0 currentColor;paint-order:stroke fill">CLSide</b></div></div>
+    <div class="p ivory"><div class="lk big"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Cinzel',serif;font-weight:700;letter-spacing:.04em;-webkit-text-stroke:0 currentColor;paint-order:stroke fill">CLSide</b></div><div class="lk sm"><img src="../../assets/logo/symbol.svg" alt=""><b style="font-family:'Cinzel',serif;font-weight:700;letter-spacing:.04em;-webkit-text-stroke:0 currentColor;paint-order:stroke fill">CLSide</b></div></div>
+  </div>
+</section>
+</body></html>

@@ -374,10 +374,10 @@ footer.foot-min .wrap{display:flex;justify-content:space-between;align-items:cen
 /* v2.6 섹션 라벨은 쓴 그대로 표시 (CLSide가 CLSIDE로 바뀌지 않게, 2026-12-21 Tony) */
 .label{text-transform:none;letter-spacing:.12em;font-size:13px}
 /* v3.1→3.3 메인 Process를 흰색으로 (AX 네이비와 구분, 2026-12-21 Tony) */
-.process{background:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.9)),url(assets/images/process_1920_1080.webp) center/cover no-repeat;color:var(--ink);min-height:800px;padding:0;display:flex;align-items:center}
+.process{background:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.9)),url(../assets/images/process_1920_1080.webp) center/cover no-repeat;color:var(--ink);min-height:800px;padding:0;display:flex;align-items:center}
 .process > .wrap{width:100%;padding-top:120px;padding-bottom:120px}
-@media (min-width:1921px){.process{background-image:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.9)),url(assets/images/process_2560_1440.webp)}}
-@media (max-width:767px){.process{background-image:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.9)),url(assets/images/process_750_1334.webp);min-height:min(800px,90vh)}.process > .wrap{padding-top:96px;padding-bottom:96px}}
+@media (min-width:1921px){.process{background-image:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.9)),url(../assets/images/process_2560_1440.webp)}}
+@media (max-width:767px){.process{background-image:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.9)),url(../assets/images/process_750_1334.webp);min-height:min(800px,90vh)}.process > .wrap{padding-top:96px;padding-bottom:96px}}
 @media (min-width:768px) and (max-width:1199px){.process > .wrap{padding-top:80px;padding-bottom:80px}}
 /* v4.6 메인 Process: Process 페이지 사진을 흰색으로 옅게 덮어 깔기, 높이 규칙 적용 (2026-12-21 Tony) */
 .process .steps{border-top-color:var(--line)}
@@ -388,7 +388,7 @@ footer.foot-min .wrap{display:flex;justify-content:space-between;align-items:cen
 #vision{border-top:0;padding-top:24px}  /* Vision & Mission 소제목 바로 아래 선 없앰 (2026-12-21 Tony) */
 .wm{font-family:'Marcellus',var(--serif);font-weight:400;letter-spacing:.03em;-webkit-text-stroke:.026em currentColor;paint-order:stroke fill}
 /* v4.3 메인 About 배경: About 페이지 상단과 같은 사진 + 네이비 덮개 (2026-12-21 Tony) */
-.about-bg{position:relative;color:var(--ivory);background:linear-gradient(90deg,rgba(9,20,40,.88) 0%,rgba(9,20,40,.7) 60%,rgba(9,20,40,.55)),url(assets/images/about_1920_1080.webp) center/cover no-repeat;padding:160px 0}
+.about-bg{position:relative;color:var(--ivory);background:linear-gradient(90deg,rgba(9,20,40,.88) 0%,rgba(9,20,40,.7) 60%,rgba(9,20,40,.55)),url(../assets/images/about_1920_1080.webp) center/cover no-repeat;padding:160px 0}
 .about-bg .label{color:var(--gold-soft)}
 /* v4.5 배경 사진 섹션 높이 규칙 (PRD 4.5·8.1): PC·태블릿 800px, 모바일 min(800px,90vh) */
 .about-bg{height:800px;padding:0;display:flex;align-items:center}
@@ -398,8 +398,8 @@ footer.foot-min .wrap{display:flex;justify-content:space-between;align-items:cen
 .about-bg .lead{color:#C9CDD6}
 .about-bg + .contact{padding-top:120px!important}
 @media (max-width:767px){.about-bg + .contact{padding-top:80px!important}}
-@media (min-width:1921px){.about-bg{background-image:linear-gradient(90deg,rgba(9,20,40,.88) 0%,rgba(9,20,40,.7) 60%,rgba(9,20,40,.55)),url(assets/images/about_2560_1440.webp)}}
-@media (max-width:767px){.about-bg{background-image:linear-gradient(rgba(9,20,40,.8),rgba(9,20,40,.85)),url(assets/images/about_750_1334.webp);padding:110px 0}}
+@media (min-width:1921px){.about-bg{background-image:linear-gradient(90deg,rgba(9,20,40,.88) 0%,rgba(9,20,40,.7) 60%,rgba(9,20,40,.55)),url(../assets/images/about_2560_1440.webp)}}
+@media (max-width:767px){.about-bg{background-image:linear-gradient(rgba(9,20,40,.8),rgba(9,20,40,.85)),url(../assets/images/about_750_1334.webp);padding:110px 0}}
 /* v4.7 Contact 첫 화면 사진 (2026-12-21 Tony 1번 선택), 연락처 줄은 사진 아래 띠로 */
 .c-side{margin-top:40px;border-top:1px solid var(--line)}
 .c-side > div{display:flex;flex-direction:column;gap:10px;padding:20px 0;border-bottom:1px solid var(--line)}
@@ -420,9 +420,9 @@ footer.foot-min .wrap{display:flex;justify-content:space-between;align-items:cen
 .m-cform{padding:120px 0!important;scroll-margin-top:80px}
 @media (max-width:767px){.m-cform{padding:80px 0!important}}
 /* v2.4 메인 Service 배경을 Why CLSide(아이보리)와 다른 웜 아이보리로 */
-.svc-sec{background:linear-gradient(rgba(243,241,234,.86),rgba(243,241,234,.9)),url(assets/images/service_1920_1080.webp) center/cover no-repeat}
-@media (min-width:1921px){.svc-sec{background-image:linear-gradient(rgba(243,241,234,.86),rgba(243,241,234,.9)),url(assets/images/service_2560_1440.webp)}}
-@media (max-width:767px){.svc-sec{background-image:linear-gradient(rgba(243,241,234,.86),rgba(243,241,234,.9)),url(assets/images/service_750_1334.webp)}}
+.svc-sec{background:linear-gradient(rgba(243,241,234,.86),rgba(243,241,234,.9)),url(../assets/images/service_1920_1080.webp) center/cover no-repeat}
+@media (min-width:1921px){.svc-sec{background-image:linear-gradient(rgba(243,241,234,.86),rgba(243,241,234,.9)),url(../assets/images/service_2560_1440.webp)}}
+@media (max-width:767px){.svc-sec{background-image:linear-gradient(rgba(243,241,234,.86),rgba(243,241,234,.9)),url(../assets/images/service_750_1334.webp)}}
 /* v4.4 메인 Service에 Service 페이지 사진을 옅게 깔아 아래 AX(네이비)와 구분 유지 (2026-12-21 Tony) */
 .svc-sec .svc-list .svc{background:var(--ivory)}
 .svc-sec .svc-list .svc:hover{background:#fff}

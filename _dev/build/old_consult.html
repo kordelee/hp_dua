@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상담 신청 | 씨엘사이드 CLSide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+.c-hero{padding:180px 0 64px;border-bottom:1px solid var(--line)}
+.c-hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(36px,4.6vw,64px);line-height:1.25;letter-spacing:-.03em;margin-top:18px}
+.c-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:96px;padding-top:80px;padding-bottom:140px}
+.c-steps{position:sticky;top:120px;border-top:1px solid var(--navy)}
+.c-steps li{list-style:none;display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);color:var(--ink-3);transition:.3s}
+.c-steps li b{font-family:var(--serif);font-weight:500;width:32px}
+.c-steps li.on{color:var(--navy)}
+.c-steps li.on b{color:var(--gold)}
+.c-steps li.done{color:var(--ink-2)}
+.c-aside{margin-top:40px;padding:28px;background:var(--ivory-2);font-size:14px;color:var(--ink-2)}
+.c-aside h4{font-family:var(--serif);font-weight:500;font-size:18px;color:var(--navy);margin-bottom:10px}
+.c-aside li{margin-left:18px}
+.pane{display:none}
+.pane.on{display:block}
+.pane h2{font-family:var(--serif);font-weight:500;font-size:30px;margin-bottom:8px}
+.pane .sub{color:var(--ink-2);margin-bottom:40px}
+.grid-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid-opts label{cursor:pointer}
+.grid-opts input{display:none}
+.grid-opts span{display:block;border:1px solid var(--line);background:#fff;padding:18px;font-weight:500;transition:.2s;height:100%}
+.grid-opts span small{display:block;color:var(--ink-3);font-size:12px;font-weight:400;margin-top:4px}
+.grid-opts input:checked+span{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
+.grid-opts input:checked+span small{color:var(--gold-soft)}
+.nav-btns{display:flex;justify-content:space-between;align-items:center;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.done-box{text-align:left}
+.done-box .no{font-family:var(--serif);font-size:15px;color:var(--gold);letter-spacing:.06em}
+.done-box ul{margin:24px 0 0 20px;color:var(--ink-2)}
+@media (max-width:1080px){.c-grid{grid-template-columns:1fr;gap:48px}.c-steps{position:static;display:flex;border-top:0}.c-steps li{flex:1;border-bottom:2px solid var(--line);flex-direction:column;gap:2px;padding:12px 0;font-size:13px}.c-steps li.on{border-color:var(--gold)}.c-aside{display:none}}
+@media (max-width:640px){.grid-opts{grid-template-columns:1fr 1fr}.c-hero{padding-top:130px}}
+</style>
+</head>
+<body data-solid="always">
+<div class="mock-badge">CLSIDE 시안 v0.4 · 상담 신청</div>
+
+<header class="solid">
+  <div class="wrap nav">
+    <button class="menu-btn" data-menu type="button" aria-label="전체 메뉴"><i></i>Menu</button>
+    <a class="logo" href="index.html" aria-label="씨엘사이드 홈"><img src="assets/symbol.png" alt=""><b>CLSide</b></a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="주 메뉴"><a href="index.html#services">서비스</a><a href="index.html#ax">AX</a><a href="index.html#cases">성공사례</a><a href="about.html">회사소개</a></nav>
+      <a class="btn btn-navy" href="#">전화 상담</a>
+    </div>
+  </div>
+</header>
+
+<div class="overlay" id="overlay" role="dialog" aria-label="전체 메뉴">
+  <div class="wrap">
+    <div class="top"><a class="logo" href="index.html" style="color:var(--ivory)"><img src="assets/symbol.png" alt=""><b>CLSide</b></a><button class="menu-btn" data-menu type="button">닫기 ✕</button></div>
+    <div class="overlay-grid">
+      <div class="big"><h4>MENU</h4><a href="index.html#services">서비스</a><a href="index.html#ax">AX · AI 전환</a><a href="index.html#cases">성공사례</a><a href="index.html#process">진행 절차</a><a href="about.html">회사소개</a><a href="consult.html">상담 신청</a></div>
+      <div class="small"><h4>CONTACT</h4><a href="#">전화 <span class="empty">대표번호</span></a><a href="#">이메일 <span class="empty">이메일</span></a></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="c-hero"><div class="wrap"><span class="label">Consultation</span><h1>상담 신청</h1><p class="lead" style="margin-top:16px">3분이면 충분합니다. 남겨주신 내용을 보고 담당 컨설턴트가 <span class="empty">영업일 기준 0일 이내</span> 연락드립니다.</p></div></div>
+
+  <div class="wrap c-grid">
+    <aside>
+      <ol class="c-steps" id="steps">
+        <li class="on"><b>01</b>관심 분야</li>
+        <li><b>02</b>기업 정보</li>
+        <li><b>03</b>연락처</li>
+      </ol>
+      <div class="c-aside"><h4>상담 전에 준비하시면 좋아요</h4><ul><li>사업자등록증</li><li>최근 2~3년 재무제표 (있는 경우)</li><li>현재 대출·보증 현황</li></ul></div>
+    </aside>
+
+    <form id="cf" onsubmit="return false" novalidate>
+      <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="website">
+
+      <div class="pane on" data-p="0">
+        <h2>어떤 도움이 필요하신가요?</h2><p class="sub">여러 개를 골라도 됩니다.</p>
+        <div class="grid-opts">
+          <label><input type="checkbox" name="svc"><span>자금 조달<small>정책자금·은행 대출·투자 유치</small></span></label>
+          <label><input type="checkbox" name="svc"><span>기업 인증<small>벤처·이노비즈·연구소·특허</small></span></label>
+          <label><input type="checkbox" name="svc"><span>정부 지원사업<small>창업·R&amp;D·수출 지원금</small></span></label>
+          <label><input type="checkbox" name="svc"><span>재무·세무·노무<small>가지급금·승계·고용지원금</small></span></label>
+          <label><input type="checkbox" name="svc"><span>경영 전략<small>사업계획서·조직·마케팅</small></span></label>
+          <label><input type="checkbox" name="svc"><span>AX · AI 전환<small>AI 도입·자동화·교육</small></span></label>
+          <label><input type="checkbox" name="svc"><span>잘 모르겠어요<small>진단부터 받아볼게요</small></span></label>
+        </div>
+        <div class="nav-btns"><span></span><button class="btn btn-navy" type="button" data-next>다음 <span class="arrow">→</span></button></div>
+      </div>
+
+      <div class="pane" data-p="1">
+        <h2>기업 정보를 알려주세요</h2><p class="sub">정확할수록 진단이 빨라집니다. 모르는 항목은 비워 두셔도 됩니다.</p>
+        <div class="row"><div class="f"><label>회사명 <i>*</i></label><input required></div><div class="f"><label>업종</label><input placeholder="예: 금속가공 제조"></div></div>
+        <div class="row"><div class="f"><label>설립연도</label><input inputmode="numeric" placeholder="예: 2019"></div><div class="f"><label>직원 수</label><select><option value="">선택</option><option>1~4명</option><option>5~9명</option><option>10~49명</option><option>50~299명</option><option>300명 이상</option></select></div></div>
+        <div class="row"><div class="f"><label>최근 연매출</label><select><option value="">선택</option><option>예비 창업 / 매출 없음</option><option>10억 미만</option><option>10억~50억</option><option>50억~100억</option><option>100억 이상</option></select></div><div class="f"><label>지역</label><select><option value="">선택</option><option>서울</option><option>경기</option><option>인천</option><option>부산·울산·경남</option><option>대구·경북</option><option>광주·전라</option><option>대전·세종·충청</option><option>강원</option><option>제주</option></select></div></div>
+        <div class="f"><label>사업자 형태</label><div class="chips"><label><input type="radio" name="t"><span>법인</span></label><label><input type="radio" name="t"><span>개인사업자</span></label><label><input type="radio" name="t"><span>예비 창업</span></label></div></div>
+        <div class="nav-btns"><button class="link-u" type="button" data-prev>← 이전</button><button class="btn btn-navy" type="button" data-next>다음 <span class="arrow">→</span></button></div>
+      </div>
+
+      <div class="pane" data-p="2">
+        <h2>연락받으실 정보를 남겨주세요</h2><p class="sub">상담 목적 외에는 사용하지 않습니다.</p>
+        <div class="row"><div class="f"><label>성함 <i>*</i></label><input required></div><div class="f"><label>직함</label><input placeholder="예: 대표이사"></div></div>
+        <div class="row"><div class="f"><label>휴대폰 <i>*</i></label><input type="tel" required placeholder="010-0000-0000"></div><div class="f"><label>이메일</label><input type="email"></div></div>
+        <div class="f"><label>연락 희망 시간</label><div class="chips"><label><input type="radio" name="tm"><span>오전</span></label><label><input type="radio" name="tm"><span>오후</span></label><label><input type="radio" name="tm"><span>언제든</span></label></div></div>
+        <div class="f"><label>문의 내용</label><textarea rows="4" id="msg" placeholder="필요한 자금 규모, 진행 중인 지원사업, 궁금한 점 등을 자유롭게 적어주세요."></textarea></div>
+        <label class="agree"><input type="checkbox" id="ag"> [필수] 개인정보 수집·이용 동의 (수집 항목: 성함, 연락처, 회사 정보 / 보유 기간: <span class="empty">기간</span>)</label>
+        <label class="agree" style="margin-top:-20px"><input type="checkbox"> [선택] 지원사업 공고·소식 안내 수신</label>
+        <div class="nav-btns"><button class="link-u" type="button" data-prev>← 이전</button><button class="btn btn-gold" type="button" id="submit">상담 신청 완료 <span class="arrow">→</span></button></div>
+      </div>
+
+      <div class="pane done-box" data-p="3">
+        <span class="no">접수번호 CL-<span id="no"></span></span>
+        <h2 style="margin-top:14px">상담 신청이 접수되었습니다</h2>
+        <p class="sub" style="margin-bottom:0">담당 컨설턴트가 <span class="empty">영업일 기준 0일 이내</span> 연락드립니다. 아래 서류를 미리 준비해 두시면 진단이 빨라집니다.</p>
+        <ul><li>사업자등록증</li><li>최근 2~3년 재무제표</li><li>현재 대출·보증 현황</li></ul>
+        <div class="nav-btns"><a class="link-u" href="index.html">홈으로 →</a><span></span></div>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer style="padding-top:64px">
+  <div class="wrap">
+    <div class="foot-bottom" style="border-top:0">
+      <div>(주)씨엘사이드 CLSide Inc. · 대표 <span class="empty">이름</span> · 사업자등록번호 <span class="empty">000-00-00000</span><br>주소 <span class="empty">주소</span> · T <span class="empty">전화</span> · E <span class="empty">이메일</span></div>
+      <div>© 2026 CLSide Inc. · <a href="#" style="color:var(--ivory)">개인정보처리방침</a></div>
+    </div>
+  </div>
+</footer>
+<nav class="mbar" aria-label="빠른 상담"><a href="index.html">홈</a><a href="#">전화 상담</a></nav>
+
+<script src="common.js"></script>
+<script>
+let p=0;const panes=[...document.querySelectorAll('.pane')],lis=[...document.querySelectorAll('#steps li')];
+function go(n){p=n;panes.forEach((x,i)=>x.classList.toggle('on',i===n));lis.forEach((l,i)=>{l.classList.toggle('on',i===n);l.classList.toggle('done',i<n)});scrollTo({top:document.querySelector('.c-grid').offsetTop-100,behavior:'smooth'})}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>go(p+1)));
+document.querySelectorAll('[data-prev]').forEach(b=>b.addEventListener('click',()=>go(p-1)));
+document.getElementById('submit').addEventListener('click',()=>{
+  if(!document.getElementById('ag').checked){alert('개인정보 수집·이용 동의가 필요합니다.');return}
+  document.getElementById('no').textContent=new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+String(Math.floor(Math.random()*900+100));
+  go(3)});
+// 메인 자가진단 결과 이어받기
+const i=new URLSearchParams(location.search).get('i');
+if(i){document.getElementById('msg').value='[자가진단] '+i.split('|').join(' · ')}
+</script>
+</body>
+</html>

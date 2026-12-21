@@ -1,11 +1,11 @@
 # PRD: CLSide 홈페이지 구축
 
-- 문서 버전: v4.6 (메인 Contact를 Contact 페이지 첫 화면처럼 변경, 모바일 하단 고정 바 삭제, 2026-12-21)
+- 문서 버전: v4.7 (저장소를 GitHub Pages 실제 사이트 구조로 변경, 13장 폴더 구조 추가, 2026-12-21)
 - 작성일: 2026-12-20
 - 회사: (주)씨엘사이드 · CLSide Inc.
 - 도메인: www.clside.com
 - 언어: 한국어 (영문은 범위 밖)
-- 함께 보는 파일: `mockup/` 폴더의 index (메인), services, process, about, contact 5개 페이지
+- 함께 보는 파일: 저장소 루트의 index (메인), services, process, about, contact 5개 페이지 (폴더 구조는 13장)
 
 > 회사 이름 표기: 사이트 문구는 모두 **CLSide** 로 통일 (2026-12-21). 법인명 "(주)씨엘사이드"는 사업자 정보·개인정보처리방침 같은 법적 표기에만 쓴다.
 >
@@ -235,9 +235,9 @@ assets/
 
 - 위치: 모든 페이지 푸터 한 줄의 오른쪽(모바일은 저작권 문구 위), Contact 페이지 연락 채널 줄.
 - 새 창으로 열기. 주소가 생기면 구조화 데이터 `sameAs`에도 넣는다.
-- 시안에서는 `build/build.py`의 `SOCIAL` 목록에 주소만 넣으면 모든 페이지에 반영된다.
+- 시안에서는 `_dev/build/build.py`의 `SOCIAL` 목록에 주소만 넣으면 모든 페이지에 반영된다.
 
-> 시안 v0.8 (2026-12-20)에 위 메뉴와 배경 이미지 규칙을 반영했다. 파일: `mockup/index.html`, `services.html`, `process.html`, `about.html`, `contact.html`. 예전 `consult.html`은 `contact.html#form`으로 이동만 한다.
+> 시안 v0.8 (2026-12-20)에 위 메뉴와 배경 이미지 규칙을 반영했다. 파일: `index.html`, `services.html`, `process.html`, `about.html`, `contact.html`. 예전 `consult.html`은 `contact.html#form`으로 이동만 한다.
 
 ## 5. 메인 페이지 구성
 
@@ -309,7 +309,7 @@ assets/
 - 분석: GA4 + 네이버 애널리틱스. 이벤트: `cta_consult_click`, `tel_click`, `diag_complete`, `form_step_1~3`, `form_submit`
 - 개인정보: 수집 항목·보유 기간 명시, 동의 체크 필수, 개인정보처리방침 페이지
 
-### 8.1 반응형 기준 (ref/prd.md 규칙 반영, 2026-12-20)
+### 8.1 반응형 기준 (참고 PRD `_dev/ref/prd.md` 규칙 반영, 2026-12-20)
 
 여러 페이지 구조(메인 / Service / Process / About / Contact)를 유지하고, 모든 페이지에 같은 기준을 쓴다.
 
@@ -374,14 +374,56 @@ Tony 요청으로 **지우지 않고 화면에서만 숨긴** 부분이다 (2026
 
 | 숨긴 부분 | 위치 | 무엇이 숨겨졌나 | 되살리는 방법 | 되살리기 전에 필요한 것 |
 |---|---|---|---|---|
-| 성공사례 (Success Cases) | `mockup/index.html`, AX 섹션과 Process 섹션 사이 (`<!-- CASES` 로 시작) | 큰 숫자 중심 사례 카드 (기존 위드원 사례) | 시안 생성 스크립트 `build.py`의 `SHOW_CASES = False` → `True` 로 바꾸고 다시 생성 | CLSide 명의로 쓸 수 있는 실제 사례와 숫자 (위드원 사례를 쓸지 결정, 11번 1항) |
-| 자가 진단 (Self Check) | `mockup/index.html`, 성공사례 다음 자리 (`<!-- DIAGNOSIS` 로 시작) | "상담 전에 미리 확인해 보세요" 3단계 질문(업종, 업력, 필요한 것)과 결과 화면. 진단 결과는 Contact 상담 신청서의 문의 내용에 자동으로 채워짐 | `build.py`의 `SHOW_DIAG = False` → `True`. 진단 동작 스크립트도 이때 함께 다시 붙음 | 질문과 선택지 확정 (지금은 8개 서비스 기준 초안), 결과 문구 확정 |
-| 첫 화면 "30초 자가 진단" 버튼 | `mockup/index.html` 첫 화면, "무료 상담 신청" 버튼 옆 | 자가 진단으로 내려가는 버튼 | 위 `SHOW_DIAG` 와 함께 자동으로 되살아남 | 자가 진단과 같음 |
-| 3단계 상세 신청서 | `mockup/contact.html`, 간단 신청서 바로 아래 (`<!-- FULL FORM 3단계` 로 시작) | 관심 분야 9개 선택, 기업 정보(회사명·업종·설립연도·직원 수·매출·지역·사업자 형태), 직함·희망 연락 시간·문의 내용, 소식 수신 동의, 단계 표시, 준비 서류 안내 | `build.py`의 `SHOW_FULL_FORM = False` → `True` (메인 긴 신청서와 함께 되살아남) | 받을 항목 다시 결정, 접수 데이터 저장처(구글 시트·CRM) |
-| 메인 긴 신청서 | `mockup/index.html` 맨 아래 Contact (`<!-- FULL FORM 메인` 으로 시작) | 성함·회사명·연락처·관심 분야·문의 내용 | 위와 같음 (`SHOW_FULL_FORM`) | 위와 같음 |
-| 찾아오시는 길 | `mockup/contact.html`, 상담 신청서 아래 (`<!-- MAP` 으로 시작) | 지도 자리, 주소, 대중교통, 주차, 상담 시간, 전화, 이메일 | `build.py`의 `SHOW_MAP = False` → `True` | 사무실 주소, 지도(네이버·카카오 지도 링크 또는 임베드), 교통·주차 안내, 상담 시간, 대표번호·이메일 |
+| 성공사례 (Success Cases) | `index.html`, AX 섹션과 Process 섹션 사이 (`<!-- CASES` 로 시작) | 큰 숫자 중심 사례 카드 (기존 위드원 사례) | 시안 생성 스크립트 `build.py`의 `SHOW_CASES = False` → `True` 로 바꾸고 다시 생성 | CLSide 명의로 쓸 수 있는 실제 사례와 숫자 (위드원 사례를 쓸지 결정, 11번 1항) |
+| 자가 진단 (Self Check) | `index.html`, 성공사례 다음 자리 (`<!-- DIAGNOSIS` 로 시작) | "상담 전에 미리 확인해 보세요" 3단계 질문(업종, 업력, 필요한 것)과 결과 화면. 진단 결과는 Contact 상담 신청서의 문의 내용에 자동으로 채워짐 | `build.py`의 `SHOW_DIAG = False` → `True`. 진단 동작 스크립트도 이때 함께 다시 붙음 | 질문과 선택지 확정 (지금은 8개 서비스 기준 초안), 결과 문구 확정 |
+| 첫 화면 "30초 자가 진단" 버튼 | `index.html` 첫 화면, "무료 상담 신청" 버튼 옆 | 자가 진단으로 내려가는 버튼 | 위 `SHOW_DIAG` 와 함께 자동으로 되살아남 | 자가 진단과 같음 |
+| 3단계 상세 신청서 | `contact.html`, 간단 신청서 바로 아래 (`<!-- FULL FORM 3단계` 로 시작) | 관심 분야 9개 선택, 기업 정보(회사명·업종·설립연도·직원 수·매출·지역·사업자 형태), 직함·희망 연락 시간·문의 내용, 소식 수신 동의, 단계 표시, 준비 서류 안내 | `build.py`의 `SHOW_FULL_FORM = False` → `True` (메인 긴 신청서와 함께 되살아남) | 받을 항목 다시 결정, 접수 데이터 저장처(구글 시트·CRM) |
+| 메인 긴 신청서 | `index.html` 맨 아래 Contact (`<!-- FULL FORM 메인` 으로 시작) | 성함·회사명·연락처·관심 분야·문의 내용 | 위와 같음 (`SHOW_FULL_FORM`) | 위와 같음 |
+| 찾아오시는 길 | `contact.html`, 상담 신청서 아래 (`<!-- MAP` 으로 시작) | 지도 자리, 주소, 대중교통, 주차, 상담 시간, 전화, 이메일 | `build.py`의 `SHOW_MAP = False` → `True` | 사무실 주소, 지도(네이버·카카오 지도 링크 또는 임베드), 교통·주차 안내, 상담 시간, 대표번호·이메일 |
 
 참고
-- HTML 주석 표시만 지워서 되살릴 수도 있지만, 자가 진단은 동작 스크립트가 따로 빠져 있어 **`build.py` 로 다시 만드는 쪽이 안전**하다.
+- HTML 주석 표시만 지워서 되살릴 수도 있지만, 자가 진단은 동작 스크립트가 따로 빠져 있어 **`_dev/build/build.py` 로 다시 만드는 쪽이 안전**하다.
 - 자가 진단 결과는 예전 신청서의 "문의 내용" 칸에 자동으로 들어갔는데, 지금 간단 신청서에는 그 칸이 없다. 자가 진단을 되살리면 결과를 어디에 남길지 함께 정한다.
 - 세 섹션이 빠진 상태에 맞춰 메인 배경색 순서를 조정했다 (AX 네이비 → Process 흰색). 되살리면 섹션 배경색이 이웃 섹션과 겹치지 않는지 다시 확인한다.
+
+## 13. 폴더 구조 (GitHub Pages 실제 사이트용, 2026-12-21)
+
+저장소 루트를 GitHub Pages로 그대로 공개한다. 예전 `mockup/`·`ref/`·`archive/`·`PRD.md` 구조(시안 작업용)에서 바꿨다.
+
+```
+hp_dua/
+├─ index.html            메인
+├─ services.html         Service
+├─ process.html          Process
+├─ about.html            About
+├─ contact.html          Contact (상담 신청서)
+├─ consult.html          예전 주소 → contact.html#form 이동 (검색 제외)
+├─ css/style.css
+├─ js/common.js
+├─ assets/
+│  ├─ favicon/           favicon.ico, favicon-16/32.png, apple-touch-icon.png, icon-192/512.png
+│  ├─ icons/             아이콘 자리 (지금은 비어 있음. SNS 아이콘은 HTML 안에 SVG로 들어 있음)
+│  ├─ images/            배경·섹션 사진: 이름_가로_세로.webp (4.5)
+│  ├─ logo/              symbol.svg(사이트에 쓰는 심볼), symbol.png, logo-lockup.png(Gemini 로고 보드)
+│  ├─ ogimg/             og-image.jpg (1200×630, SNS 공유 미리보기)
+│  └─ originals/         사진 원본 (Unsplash)
+├─ docs/prd.md           이 문서
+├─ _dev/                 공개 안 됨 (밑줄로 시작하는 폴더는 GitHub Pages가 올리지 않음)
+│  ├─ build/             build.py + 원본 조각(old_index·old_consult·old_about.html)
+│  ├─ ref/               로고 글꼴·사진 후보 비교 페이지, 참고 PRD
+│  └─ archive/           예전 위드원솔루션 v0.1 PRD·시안
+├─ CLAUDE.md             "요구사항은 docs/prd.md" + 수정 규칙
+├─ CNAME                 www.clside.com
+├─ robots.txt            /docs/, /consult.html 검색 제외 + sitemap 위치
+├─ sitemap.xml           페이지 5개
+├─ README.md
+└─ .gitignore
+```
+
+규칙
+- 페이지 HTML·`css/style.css`·`js/common.js`는 `_dev/build/build.py`가 만든다. 고칠 때는 build.py를 고치고 저장소 루트에서 `python _dev/build/build.py`로 다시 만든다. 생성된 파일을 직접 고치면 다음 빌드 때 덮어써진다.
+- 경로는 모두 상대 경로다. 페이지에서는 `assets/...`, `css/style.css` 안에서는 `../assets/...`.
+- 모든 페이지 `<head>`에 canonical 주소, 파비콘, 공유 미리보기(og:title·og:description·og:image)를 넣는다. 공유 이미지는 `https://www.clside.com/assets/ogimg/og-image.jpg`.
+- 공개 전에 할 일: GitHub 저장소 Settings → Pages에서 main 브랜치 루트로 공개, 도메인 업체에서 www.clside.com을 GitHub Pages로 연결(CNAME 레코드), HTTPS 켜기.
+- `docs/prd.md`는 GitHub Pages에서 주소로 열 수 있다 (검색에서는 robots.txt로 제외). 숨기려면 `_dev/`로 옮기면 된다.
+

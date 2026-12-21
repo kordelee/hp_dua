@@ -1,1 +1,9 @@
-
+# OS · 에디터
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.bak*
+# 빌드 확인용 임시 파일
+_shot.html
+_meas.html
