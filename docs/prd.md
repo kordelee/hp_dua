@@ -1,6 +1,6 @@
 # PRD: CLSide 홈페이지 구축
 
-- 문서 버전: v4.7 (저장소를 GitHub Pages 실제 사이트 구조로 변경, 13장 폴더 구조 추가, 2026-12-21)
+- 문서 버전: v4.8 (CNAME 뺌, 지금은 kordelee.github.io/hp_dua 주소로 공개, 2026-12-21)
 - 작성일: 2026-12-20
 - 회사: (주)씨엘사이드 · CLSide Inc.
 - 도메인: www.clside.com
@@ -413,8 +413,7 @@ hp_dua/
 │  ├─ ref/               로고 글꼴·사진 후보 비교 페이지, 참고 PRD
 │  └─ archive/           예전 위드원솔루션 v0.1 PRD·시안
 ├─ CLAUDE.md             "요구사항은 docs/prd.md" + 수정 규칙
-├─ CNAME                 www.clside.com
-├─ robots.txt            /docs/, /consult.html 검색 제외 + sitemap 위치
+├─ robots.txt            /docs/, /consult.html 검색 제외 + sitemap 위치 (하위 경로라 실제 효력은 도메인 연결 후)
 ├─ sitemap.xml           페이지 5개
 ├─ README.md
 └─ .gitignore
@@ -423,7 +422,8 @@ hp_dua/
 규칙
 - 페이지 HTML·`css/style.css`·`js/common.js`는 `_dev/build/build.py`가 만든다. 고칠 때는 build.py를 고치고 저장소 루트에서 `python _dev/build/build.py`로 다시 만든다. 생성된 파일을 직접 고치면 다음 빌드 때 덮어써진다.
 - 경로는 모두 상대 경로다. 페이지에서는 `assets/...`, `css/style.css` 안에서는 `../assets/...`.
-- 모든 페이지 `<head>`에 canonical 주소, 파비콘, 공유 미리보기(og:title·og:description·og:image)를 넣는다. 공유 이미지는 `https://www.clside.com/assets/ogimg/og-image.jpg`.
-- 공개 전에 할 일: GitHub 저장소 Settings → Pages에서 main 브랜치 루트로 공개, 도메인 업체에서 www.clside.com을 GitHub Pages로 연결(CNAME 레코드), HTTPS 켜기.
+- 모든 페이지 `<head>`에 canonical 주소, 파비콘, 공유 미리보기(og:title·og:description·og:image)를 넣는다. 기준 주소는 build.py의 `SITE_URL` 하나로 정한다. 지금은 `https://kordelee.github.io/hp_dua` (공유 이미지 `.../assets/ogimg/og-image.jpg`).
+- 지금 공개 방식 (2026-12-21, Tony): 도메인 없이 GitHub 계정 주소 **https://kordelee.github.io/hp_dua/** 로 본다. Tony가 저장소 Settings → Pages에서 Branch main, 폴더 / (root)로 켠다. 모든 경로가 상대 경로라 /hp_dua 하위 경로에서도 그대로 열린다.
+- 도메인(www.clside.com)을 연결할 때 할 일: 루트에 `CNAME` 파일(내용 `www.clside.com`) 추가, build.py `SITE_URL`을 `https://www.clside.com`으로 바꿔 다시 빌드, sitemap.xml·robots.txt 주소 변경, 도메인 업체 DNS에 www → kordelee.github.io CNAME 레코드, Pages에서 HTTPS 켜기.
 - `docs/prd.md`는 GitHub Pages에서 주소로 열 수 있다 (검색에서는 robots.txt로 제외). 숨기려면 `_dev/`로 옮기면 된다.
 

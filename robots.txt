@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /docs/
-Disallow: /consult.html
+Disallow: /hp_dua/docs/
+Disallow: /hp_dua/consult.html
 
-Sitemap: https://www.clside.com/sitemap.xml
+Sitemap: https://kordelee.github.io/hp_dua/sitemap.xml

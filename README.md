@@ -1,6 +1,6 @@
 # CLSide 홈페이지
 
-(주)씨엘사이드 CLSide Inc. 공식 홈페이지 — https://www.clside.com
+(주)씨엘사이드 CLSide Inc. 홈페이지 — 지금 주소 https://kordelee.github.io/hp_dua/ (도메인 www.clside.com은 나중에 연결)
 
 GitHub Pages로 저장소 루트를 그대로 공개한다.
 
@@ -20,7 +20,8 @@ assets/
   originals/            사진 원본 (Unsplash)
 docs/prd.md             요구사항 (PRD)
 _dev/                   공개 안 됨: build/(build.py와 원본 조각), ref/(비교 페이지), archive/(예전 버전)
-CNAME  robots.txt  sitemap.xml  CLAUDE.md  README.md
+robots.txt  sitemap.xml  CLAUDE.md  README.md
+(CNAME은 도메인을 연결할 때 추가)
 ```
 
 ## 수정 방법

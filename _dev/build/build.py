@@ -11,7 +11,7 @@ old_consult = (B/'old_consult.html').read_text()
 old_about = (B/'old_about.html').read_text()
 
 VER = 'v5.7'
-SITE_URL = 'https://www.clside.com'  # CNAME과 같게
+SITE_URL = 'https://kordelee.github.io/hp_dua'  # 지금은 GitHub 계정 주소로 공개 (2026-12-21 Tony). 도메인 연결 때 'https://www.clside.com'으로 바꾸고 CNAME 추가
 EMAIL = 'with0CLSide@gmail.com'  # 2026-12-21 Tony가 알려준 회사 이메일 (적은 그대로)
 MENU = [('services.html','Service','서비스'),('process.html','Process','절차'),('about.html','About','소개'),('contact.html','Contact','문의')]
 
