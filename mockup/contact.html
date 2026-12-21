@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | CLSide</title>
+<meta name="description" content="CLSide 상담 신청, 연락처.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+
+
+.c-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:96px;padding-top:80px;padding-bottom:120px;scroll-margin-top:80px}
+.c-steps{position:sticky;top:120px;border-top:1px solid var(--navy)}
+.c-steps li{list-style:none;display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);color:var(--ink-3);transition:.3s}
+.c-steps li b{font-family:var(--serif);font-weight:500;width:32px}
+.c-steps li.on{color:var(--navy)}
+.c-steps li.on b{color:var(--gold)}
+.c-steps li.done{color:var(--ink-2)}
+.c-aside{margin-top:40px;padding:28px;background:var(--ivory-2);font-size:14px;color:var(--ink-2)}
+.c-aside h4{font-family:var(--serif);font-weight:500;font-size:18px;color:var(--navy);margin-bottom:10px}
+.c-aside li{margin-left:18px}
+.pane{display:none}
+.pane.on{display:block}
+.pane h2{font-family:var(--serif);font-weight:500;font-size:30px;margin-bottom:8px}
+.pane .sub{color:var(--ink-2);margin-bottom:40px}
+.grid-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid-opts label{cursor:pointer}
+.grid-opts input{display:none}
+.grid-opts span{display:block;border:1px solid var(--line);background:#fff;padding:18px;font-weight:500;transition:.2s;height:100%}
+.grid-opts span small{display:block;color:var(--ink-3);font-size:12px;font-weight:400;margin-top:4px}
+.grid-opts input:checked+span{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
+.grid-opts input:checked+span small{color:var(--gold-soft)}
+.nav-btns{display:flex;justify-content:space-between;align-items:center;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.done-box{text-align:left}
+.done-box .no{font-family:var(--serif);font-size:15px;color:var(--gold);letter-spacing:.06em}
+.done-box ul{margin:24px 0 0 20px;color:var(--ink-2)}
+@media (max-width:1199px){.c-grid{grid-template-columns:1fr;gap:48px}.c-steps{position:static;display:flex;border-top:0}.c-steps li{flex:1;border-bottom:2px solid var(--line);flex-direction:column;gap:2px;padding:12px 0;font-size:13px}.c-steps li.on{border-color:var(--gold)}.c-aside{display:none}}
+@media (max-width:767px){.grid-opts{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<!-- CLSide 시안 v5.6 (화면 배지는 2026-12-21 Tony 요청으로 삭제) -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="CLSide 메인"><img src="assets/logo/symbol.svg" alt=""><b>CLSide</b></a>
+    <nav class="nav-links" aria-label="주 메뉴"><a href="services.html">Service</a><a href="process.html">Process</a><a href="about.html">About</a><a href="contact.html" class="on" aria-current="page">Contact</a></nav>
+    <div class="nav-right">
+      <a class="btn btn-gold" href="contact.html#form">상담 신청</a>
+      <button class="menu-btn" data-menu type="button" aria-label="전체 메뉴"><i></i>Menu</button>
+    </div>
+  </div>
+</header>
+<div class="overlay" id="overlay" role="dialog" aria-label="전체 메뉴">
+  <div class="wrap">
+    <div class="top"><a class="logo" href="index.html" style="color:var(--ivory)"><img src="assets/logo/symbol.svg" alt=""><b>CLSide</b></a><button class="menu-btn" data-menu type="button">닫기 ✕</button></div>
+    <div class="overlay-grid">
+      <div class="big"><h4>MENU</h4><a href="index.html">Main <small>메인</small></a><a href="services.html">Service <small>서비스</small></a><a href="process.html">Process <small>절차</small></a><a href="about.html">About <small>소개</small></a><a href="contact.html">Contact <small>문의</small></a></div>
+      <div class="small"><h4>CONTACT</h4><a href="contact.html#form">상담 신청서 작성</a><a href="#">전화 <span class="empty">대표번호</span></a><a href="#">이메일 <a href="mailto:with0CLSide@gmail.com">with0CLSide@gmail.com</a></a></div>
+    </div>
+  </div>
+</div>
+<main>
+<section class="hero-bg c-hero2">
+  <picture class="bgpic" data-prefix="contact_">
+    <source media="(max-width:767px)" srcset="assets/images/contact_750_1334.webp">
+    <source media="(max-width:1199px) and (orientation:portrait)" srcset="assets/images/contact_1536_2048.webp">
+    <img src="assets/images/contact_1920_1080.webp" srcset="assets/images/contact_1920_1080.webp 1920w, assets/images/contact_2560_1440.webp 2560w" sizes="100vw" alt="">
+  </picture>
+  <div class="shade"></div>
+  <span class="bg-hint">배경 이미지 자리 · assets/images/contact_가로_세로.webp · 분위기: 마주 앉아 머그잔을 든 두 사람</span>
+  <div class="wrap hero-in">
+    <span class="label">Contact</span>
+    <h1>연락처만 남겨주세요.<br>저희가 먼저 연락드리겠습니다.</h1>
+    <a class="c-mail" href="mailto:with0CLSide@gmail.com">with0CLSide@gmail.com</a>
+    <p class="c-co">CLSide Inc. · Seoul, Korea</p>
+  </div>
+</section>
+
+<div class="wrap c-grid" id="form">
+    <aside>
+      <h2 class="h2" style="font-size:clamp(26px,2.6vw,34px)">상담 신청</h2>
+      <p class="lead" style="margin-top:16px">이름과 연락처만 남겨주셔도 담당 컨설턴트가 먼저 연락드립니다. 관심 분야와 문의 내용은 적어주시면 더 빠르게 준비해 연락드립니다.</p>
+      <div class="c-side">
+        <div><b>전화</b><span class="empty">대표번호</span></div>
+        <div><b>SNS 채널</b><div class="sns sns-light"><a class="sns-i" href="#" aria-label="인스타그램" data-empty title="인스타그램 주소 미입력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a class="sns-i" href="#" aria-label="유튜브" data-empty title="유튜브 주소 미입력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></a><a class="sns-i" href="#" aria-label="카카오톡 채널" data-empty title="카카오톡 채널 주소 미입력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4.5c-4.7 0-8.5 2.9-8.5 6.5 0 2.3 1.6 4.3 3.9 5.5l-.8 3.2 3.6-2.3c.6.1 1.2.1 1.8.1 4.7 0 8.5-2.9 8.5-6.5S16.7 4.5 12 4.5z"/></svg></a><a class="sns-i" href="#" aria-label="텔레그램" data-empty title="텔레그램 주소 미입력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4.5L3 11.3l5.6 2 2 6.2 3.2-3.6 4.6 3.4z"/><path d="M8.6 13.3l9-6.3"/></svg></a></div></div>
+      </div>
+    </aside>
+
+    <form id="cf" novalidate>
+      <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="website">
+      <div class="pane on" data-p="0">
+        <div class="f"><label for="sf-n">이름 <i>*</i></label><input id="sf-n" required autocomplete="name"></div>
+        <div class="f"><label for="sf-e">이메일 <i>*</i></label><input id="sf-e" type="email" required autocomplete="email" placeholder="name@company.com"></div>
+        <div class="f"><label for="sf-p">연락처 <i>*</i></label><input id="sf-p" type="tel" required autocomplete="tel" placeholder="010-0000-0000"></div>
+        <div class="f"><label>관심 분야 <small style="color:var(--ink-3);font-weight:400">(선택, 여러 개 가능)</small></label><div class="chips"><label><input type="checkbox" name="c-svc" value="자금 조달"><span>자금 조달</span></label><label><input type="checkbox" name="c-svc" value="기업 인증"><span>기업 인증</span></label><label><input type="checkbox" name="c-svc" value="정부 지원사업"><span>정부 지원사업</span></label><label><input type="checkbox" name="c-svc" value="재무·세무·노무"><span>재무·세무·노무</span></label><label><input type="checkbox" name="c-svc" value="가업승계·상속"><span>가업승계·상속</span></label><label><input type="checkbox" name="c-svc" value="보험·퇴직금 설계"><span>보험·퇴직금 설계</span></label><label><input type="checkbox" name="c-svc" value="경영 전략"><span>경영 전략</span></label><label><input type="checkbox" name="c-svc" value="AX·AI 전환"><span>AX·AI 전환</span></label><label><input type="checkbox" name="c-svc" value="기타"><span>기타</span></label></div></div>
+        <div class="f"><label for="c-msg">문의 내용 <small style="color:var(--ink-3);font-weight:400">(선택)</small></label><textarea id="c-msg" rows="4" placeholder="궁금한 점이나 상황을 편하게 적어주세요."></textarea></div>
+        <label class="agree"><input type="checkbox" id="ag"> [필수] 개인정보 수집·이용 동의 (수집 항목: 이름, 이메일, 연락처, 문의 내용 / 보유 기간: <span class="empty">기간</span>)</label>
+        <p class="sf-err" id="sf-err" role="alert"></p>
+        <button class="btn btn-gold" type="submit" style="width:100%">상담 신청하기 <span class="arrow">→</span></button>
+      </div>
+      <div class="pane done-box" data-p="1">
+        <span class="no">접수번호 CL-<span id="no"></span></span>
+        <h2 style="margin-top:14px">상담 신청이 접수되었습니다</h2>
+        <p class="sub" style="margin-bottom:0">남겨주신 연락처로 담당 컨설턴트가 <span class="empty">영업일 기준 0일 이내</span> 먼저 연락드립니다.</p>
+        <div class="nav-btns"><a class="link-u" href="index.html">메인으로 →</a><span></span></div>
+      </div>
+    </form>
+  </div>
+<!-- FULL FORM 3단계 상담 신청서 (숨김: 2026-12-21 Tony 요청, build.py의 SHOW_FULL_FORM = True로 되살림)
+<div class="wrap c-grid" id="form">
+    <aside>
+      <ol class="c-steps" id="steps">
+        <li class="on"><b>01</b>관심 분야</li>
+        <li><b>02</b>기업 정보</li>
+        <li><b>03</b>연락처</li>
+      </ol>
+      <div class="c-aside"><h4>상담 전에 준비하시면 좋아요</h4><ul><li>사업자등록증</li><li>최근 2~3년 재무제표 (있는 경우)</li><li>현재 대출·보증 현황</li></ul></div>
+    </aside>
+
+    <form id="cf" onsubmit="return false" novalidate>
+      <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="website">
+
+      <div class="pane on" data-p="0">
+        <h2>어떤 도움이 필요하신가요?</h2><p class="sub">여러 개를 골라도 됩니다.</p>
+        <div class="grid-opts">
+          <label><input type="checkbox" name="svc"><span>자금 조달<small>정책자금·은행 대출·투자 유치</small></span></label>
+          <label><input type="checkbox" name="svc"><span>기업 인증<small>벤처·이노비즈·연구소·특허</small></span></label>
+          <label><input type="checkbox" name="svc"><span>정부 지원사업<small>창업·R&amp;D·수출 지원금</small></span></label>
+          <label><input type="checkbox" name="svc"><span>재무·세무·노무<small>가지급금·법인전환·고용지원금</small></span></label>
+          <label><input type="checkbox" name="svc"><span>가업승계·상속<small>승계 계획·상속세·증여세</small></span></label>
+          <label><input type="checkbox" name="svc"><span>보험·퇴직금 설계<small>법인보험·대표 퇴직금·퇴직연금</small></span></label>
+          <label><input type="checkbox" name="svc"><span>경영 전략<small>사업계획서·조직·마케팅</small></span></label>
+          <label><input type="checkbox" name="svc"><span>AX · AI 전환<small>AI 도입·자동화·교육</small></span></label>
+          <label><input type="checkbox" name="svc"><span>잘 모르겠어요<small>진단부터 받아볼게요</small></span></label>
+        </div>
+        <div class="nav-btns"><span></span><button class="btn btn-navy" type="button" data-next>다음 <span class="arrow">→</span></button></div>
+      </div>
+
+      <div class="pane" data-p="1">
+        <h2>기업 정보를 알려주세요</h2><p class="sub">정확할수록 진단이 빨라집니다. 모르는 항목은 비워 두셔도 됩니다.</p>
+        <div class="row"><div class="f"><label>회사명 <i>*</i></label><input required></div><div class="f"><label>업종</label><input placeholder="예: 금속가공 제조"></div></div>
+        <div class="row"><div class="f"><label>설립연도</label><input inputmode="numeric" placeholder="예: 2019"></div><div class="f"><label>직원 수</label><select><option value="">선택</option><option>1~4명</option><option>5~9명</option><option>10~49명</option><option>50~299명</option><option>300명 이상</option></select></div></div>
+        <div class="row"><div class="f"><label>최근 연매출</label><select><option value="">선택</option><option>예비 창업 / 매출 없음</option><option>10억 미만</option><option>10억~50억</option><option>50억~100억</option><option>100억 이상</option></select></div><div class="f"><label>지역</label><select><option value="">선택</option><option>서울</option><option>경기</option><option>인천</option><option>부산·울산·경남</option><option>대구·경북</option><option>광주·전라</option><option>대전·세종·충청</option><option>강원</option><option>제주</option></select></div></div>
+        <div class="f"><label>사업자 형태</label><div class="chips"><label><input type="radio" name="t"><span>법인</span></label><label><input type="radio" name="t"><span>개인사업자</span></label><label><input type="radio" name="t"><span>예비 창업</span></label></div></div>
+        <div class="nav-btns"><button class="link-u" type="button" data-prev>← 이전</button><button class="btn btn-navy" type="button" data-next>다음 <span class="arrow">→</span></button></div>
+      </div>
+
+      <div class="pane" data-p="2">
+        <h2>연락받으실 정보를 남겨주세요</h2><p class="sub">상담 목적 외에는 사용하지 않습니다.</p>
+        <div class="row"><div class="f"><label>성함 <i>*</i></label><input required></div><div class="f"><label>직함</label><input placeholder="예: 대표이사"></div></div>
+        <div class="row"><div class="f"><label>휴대폰 <i>*</i></label><input type="tel" required placeholder="010-0000-0000"></div><div class="f"><label>이메일</label><input type="email"></div></div>
+        <div class="f"><label>연락 희망 시간</label><div class="chips"><label><input type="radio" name="tm"><span>오전</span></label><label><input type="radio" name="tm"><span>오후</span></label><label><input type="radio" name="tm"><span>언제든</span></label></div></div>
+        <div class="f"><label>문의 내용</label><textarea rows="4" id="msg" placeholder="필요한 자금 규모, 진행 중인 지원사업, 궁금한 점 등을 자유롭게 적어주세요."></textarea></div>
+        <label class="agree"><input type="checkbox" id="ag"> [필수] 개인정보 수집·이용 동의 (수집 항목: 성함, 연락처, 회사 정보 / 보유 기간: <span class="empty">기간</span>)</label>
+        <label class="agree" style="margin-top:-20px"><input type="checkbox"> [선택] 지원사업 공고·소식 안내 수신</label>
+        <div class="nav-btns"><button class="link-u" type="button" data-prev>← 이전</button><button class="btn btn-gold" type="button" id="submit">상담 신청 완료 <span class="arrow">→</span></button></div>
+      </div>
+
+      <div class="pane done-box" data-p="3">
+        <span class="no">접수번호 CL-<span id="no"></span></span>
+        <h2 style="margin-top:14px">상담 신청이 접수되었습니다</h2>
+        <p class="sub" style="margin-bottom:0">담당 컨설턴트가 <span class="empty">영업일 기준 0일 이내</span> 연락드립니다. 아래 서류를 미리 준비해 두시면 진단이 빨라집니다.</p>
+        <ul><li>사업자등록증</li><li>최근 2~3년 재무제표</li><li>현재 대출·보증 현황</li></ul>
+        <div class="nav-btns"><a class="link-u" href="index.html">메인으로 →</a><span></span></div>
+      </div>
+    </form>
+  </div>
+-->
+
+<!-- MAP (숨김: 2026-12-21 Tony 요청, build.py의 SHOW_MAP = True로 되살림)
+<section id="map" style="padding-top:40px;scroll-margin-top:80px">
+  <div class="wrap">
+    <span class="label">Location · 오시는 길</span>
+    <h2 class="h2" style="margin-top:18px">찾아오시는 길</h2>
+    <div class="map">지도 자리 (네이버·카카오 지도 임베드 또는 링크)</div>
+    <div class="loc">
+      <div><b>주소</b><span class="empty">주소</span></div>
+      <div><b>대중교통</b><span class="empty">가까운 역 · 출구</span></div>
+      <div><b>주차</b><span class="empty">주차 안내</span></div>
+      <div><b>상담 시간</b><span class="empty">평일 00:00–00:00</span></div>
+      <div><b>전화</b><span class="empty">대표번호</span></div>
+      <div><b>이메일</b><a href="mailto:with0CLSide@gmail.com">with0CLSide@gmail.com</a></div>
+    </div>
+  </div>
+</section>
+-->
+</main>
+<footer class="foot-min"><div class="wrap"><span>© 2025 CLSide Inc. All rights reserved.</span><div class="sns"><a class="sns-i" href="#" aria-label="인스타그램" data-empty title="인스타그램 주소 미입력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a class="sns-i" href="#" aria-label="유튜브" data-empty title="유튜브 주소 미입력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></a><a class="sns-i" href="#" aria-label="카카오톡 채널" data-empty title="카카오톡 채널 주소 미입력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4.5c-4.7 0-8.5 2.9-8.5 6.5 0 2.3 1.6 4.3 3.9 5.5l-.8 3.2 3.6-2.3c.6.1 1.2.1 1.8.1 4.7 0 8.5-2.9 8.5-6.5S16.7 4.5 12 4.5z"/></svg></a><a class="sns-i" href="#" aria-label="텔레그램" data-empty title="텔레그램 주소 미입력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4.5L3 11.3l5.6 2 2 6.2 3.2-3.6 4.6 3.4z"/><path d="M8.6 13.3l9-6.3"/></svg></a></div></div></footer>
+
+<script src="common.js"></script>
+<script>
+// 간단 상담 신청서: 이름·이메일·연락처 + 개인정보 동의 (시안: 실제 전송 없음)
+document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();
+  const err=document.getElementById('sf-err'),need=['sf-n','sf-e','sf-p'].map(id=>document.getElementById(id));
+  const miss=need.find(x=>!x.value.trim()||!x.checkValidity());
+  if(miss){err.textContent='이름, 이메일, 연락처를 모두 정확히 적어주세요.';miss.focus();return}
+  if(!document.getElementById('ag').checked){err.textContent='개인정보 수집·이용 동의가 필요합니다.';return}
+  err.textContent='';
+  document.getElementById('no').textContent=new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+String(Math.floor(Math.random()*900+100));
+  document.querySelectorAll('#cf .pane').forEach((x,i)=>x.classList.toggle('on',i===1));
+  document.getElementById('form').scrollIntoView({behavior:'smooth'})});
+</script>
+</body>
+</html>
