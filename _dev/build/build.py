@@ -10,7 +10,7 @@ old_index = (B/'old_index.html').read_text()
 old_consult = (B/'old_consult.html').read_text()
 old_about = (B/'old_about.html').read_text()
 
-VER = 'v5.7'
+VER = 'v5.8'
 SITE_URL = 'https://kordelee.github.io/hp_dua'  # 지금은 GitHub 계정 주소로 공개 (2026-12-21 Tony). 도메인 연결 때 'https://www.clside.com'으로 바꾸고 CNAME 추가
 EMAIL = 'with0CLSide@gmail.com'  # 2026-12-21 Tony가 알려준 회사 이메일 (적은 그대로)
 MENU = [('services.html','Service','서비스'),('process.html','Process','절차'),('about.html','About','소개'),('contact.html','Contact','문의')]
@@ -27,6 +27,7 @@ def head(title, desc, extra_css=''):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/style.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
 {('<style>'+extra_css+'</style>') if extra_css else ''}
 </head>
 '''
@@ -317,6 +318,32 @@ footer.foot-min .wrap{display:flex;justify-content:space-between;align-items:cen
 @media (max-width:767px){.m-chero{margin-top:56px}}
 .m-cform{padding:120px 0!important;scroll-margin-top:80px}
 @media (max-width:767px){.m-cform{padding:80px 0!important}}
+/* v5.8 애니메이션 (2026-12-21 Tony): 과하지 않게. 움직임 줄이기 설정이면 html.anim이 없어 모두 꺼짐 */
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes heroUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.anim .hero-bg:not(.m-chero) .bgpic{animation:heroZoom 2.8s cubic-bezier(.2,.6,.2,1) both}
+.anim .hero-bg:not(.m-chero) .hero-in > *:not(.hero-grid),.anim .hero-bg:not(.m-chero) .hero-grid > *{animation:heroUp 1.1s cubic-bezier(.2,.6,.2,1) both}
+.anim .hero-bg:not(.m-chero) .hero-in > :nth-child(1){animation-delay:.15s}
+.anim .hero-bg:not(.m-chero) .hero-in > :nth-child(2),.anim .hero-grid > :nth-child(1){animation-delay:.3s}
+.anim .hero-bg:not(.m-chero) .hero-in > :nth-child(3),.anim .hero-grid > :nth-child(2){animation-delay:.5s}
+.anim .hero-bg:not(.m-chero) .hero-in > :nth-child(n+4){animation-delay:.65s}
+.hero-bg .bgpic img{will-change:transform}
+.rv{transition:opacity 1s cubic-bezier(.2,.6,.2,1),transform 1s cubic-bezier(.2,.6,.2,1)}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}}
+/* 메뉴 밑줄 */
+.nav-links a{position:relative}
+.nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s ease}
+.nav-links a:hover::after,.nav-links a.on::after{transform:scaleX(1);transform-origin:left}
+/* 버튼: 살짝 떠오름 */
+.anim .btn{transition:background .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s}
+.anim .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(9,20,40,.45)}
+/* 메인 서비스 카드: 위쪽 금색 선이 그어짐 */
+.svc-list .svc{position:relative}
+.svc-list .svc::after{content:'';position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.6,.2,1)}
+.svc-list .svc:hover::after{transform:scaleX(1)}
+/* 이메일 링크 밑줄 */
+.c-mail{background:linear-gradient(var(--gold-soft),var(--gold-soft)) left bottom/0 2px no-repeat;transition:color .25s,border-color .25s,background-size .45s}
+.c-mail:hover{background-size:100% 2px}
 /* v2.4 메인 Service 배경을 Why CLSide(아이보리)와 다른 웜 아이보리로 */
 .svc-sec{background:linear-gradient(rgba(243,241,234,.86),rgba(243,241,234,.9)),url(assets/images/service_1920_1080.webp) center/cover no-repeat}
 @media (min-width:1921px){.svc-sec{background-image:linear-gradient(rgba(243,241,234,.86),rgba(243,241,234,.9)),url(assets/images/service_2560_1440.webp)}}
@@ -393,9 +420,24 @@ document.querySelectorAll('.acc').forEach(acc=>{const ps=[...acc.querySelectorAl
   const open=p=>ps.forEach(x=>{const on=x===p;x.classList.toggle('open',on);x.setAttribute('aria-expanded',on)});
   ps.forEach(p=>{p.addEventListener('click',()=>open(p));p.addEventListener('mouseenter',()=>{if(matchMedia('(min-width:768px)').matches)open(p)})})});
 
-// 스크롤 시 천천히 떠오르기
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// 스크롤 시 천천히 떠오르기 (v5.8: 섹션의 라벨·제목·글·카드에 자동으로 붙이고, 같은 줄은 조금씩 늦게)
+const ANIM=document.documentElement.classList.contains('anim');
+if(ANIM){const SEL='.label,h2,.h2,.lead,.svc,.acc,.st,.fig,.pd,.v,.sd,.case-mini,.svc-jump,.faq > *,form,aside,.c-side,.vm,.brand-mark,.big,.sub,.m-chero .hero-in > *';
+  const first=document.querySelector('main > section');
+  const picked=[...document.querySelectorAll('main '+SEL.split(',').join(',main '))].filter(el=>!(first&&first.classList.contains('hero-bg')&&first.contains(el)));
+  const set=new Set(picked);
+  picked.forEach(el=>{let p=el.parentElement,inside=false;while(p&&p!==document.body){if(set.has(p)||p.classList.contains('rv')){inside=true;break}p=p.parentElement}
+    if(!inside)el.classList.add('rv')});
+  const groups=new Map();document.querySelectorAll('main .rv').forEach(el=>{const k=el.parentElement;groups.set(k,(groups.get(k)||0)+1);const i=groups.get(k)-1;if(i)el.style.transitionDelay=Math.min(i,5)*.09+'s'})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('in');io.unobserve(el);
+  setTimeout(()=>{el.classList.remove('rv','in');el.style.transitionDelay=''},1700)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>{if(ANIM)io.observe(el);else el.classList.remove('rv')});
+
+// 사진 배경이 스크롤보다 조금 느리게 움직임 (첫 화면·Contact 사진)
+if(ANIM){const pics=[...document.querySelectorAll('.hero-bg .bgpic img')];let tick=false;
+  const par=()=>{tick=false;const vh=innerHeight;pics.forEach(img=>{const r=img.closest('.hero-bg').getBoundingClientRect();
+    if(r.bottom<0||r.top>vh)return;const p=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/vh));img.style.transform='translate3d(0,'+(p*36).toFixed(1)+'px,0) scale(1.1)'})};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});addEventListener('resize',par);par()}
 // 실적 숫자: 화면에 보이면 0부터 목표 숫자까지 올라감 (움직임 줄이기 설정이면 바로 최종값)
 (()=>{const els=document.querySelectorAll('.cnt');if(!els.length)return;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -45,9 +45,24 @@ document.querySelectorAll('.acc').forEach(acc=>{const ps=[...acc.querySelectorAl
   const open=p=>ps.forEach(x=>{const on=x===p;x.classList.toggle('open',on);x.setAttribute('aria-expanded',on)});
   ps.forEach(p=>{p.addEventListener('click',()=>open(p));p.addEventListener('mouseenter',()=>{if(matchMedia('(min-width:768px)').matches)open(p)})})});
 
-// 스크롤 시 천천히 떠오르기
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// 스크롤 시 천천히 떠오르기 (v5.8: 섹션의 라벨·제목·글·카드에 자동으로 붙이고, 같은 줄은 조금씩 늦게)
+const ANIM=document.documentElement.classList.contains('anim');
+if(ANIM){const SEL='.label,h2,.h2,.lead,.svc,.acc,.st,.fig,.pd,.v,.sd,.case-mini,.svc-jump,.faq > *,form,aside,.c-side,.vm,.brand-mark,.big,.sub,.m-chero .hero-in > *';
+  const first=document.querySelector('main > section');
+  const picked=[...document.querySelectorAll('main '+SEL.split(',').join(',main '))].filter(el=>!(first&&first.classList.contains('hero-bg')&&first.contains(el)));
+  const set=new Set(picked);
+  picked.forEach(el=>{let p=el.parentElement,inside=false;while(p&&p!==document.body){if(set.has(p)||p.classList.contains('rv')){inside=true;break}p=p.parentElement}
+    if(!inside)el.classList.add('rv')});
+  const groups=new Map();document.querySelectorAll('main .rv').forEach(el=>{const k=el.parentElement;groups.set(k,(groups.get(k)||0)+1);const i=groups.get(k)-1;if(i)el.style.transitionDelay=Math.min(i,5)*.09+'s'})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('in');io.unobserve(el);
+  setTimeout(()=>{el.classList.remove('rv','in');el.style.transitionDelay=''},1700)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>{if(ANIM)io.observe(el);else el.classList.remove('rv')});
+
+// 사진 배경이 스크롤보다 조금 느리게 움직임 (첫 화면·Contact 사진)
+if(ANIM){const pics=[...document.querySelectorAll('.hero-bg .bgpic img')];let tick=false;
+  const par=()=>{tick=false;const vh=innerHeight;pics.forEach(img=>{const r=img.closest('.hero-bg').getBoundingClientRect();
+    if(r.bottom<0||r.top>vh)return;const p=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/vh));img.style.transform='translate3d(0,'+(p*36).toFixed(1)+'px,0) scale(1.1)'})};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});addEventListener('resize',par);par()}
 // 실적 숫자: 화면에 보이면 0부터 목표 숫자까지 올라감 (움직임 줄이기 설정이면 바로 최종값)
 (()=>{const els=document.querySelectorAll('.cnt');if(!els.length)return;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
