@@ -10,7 +10,7 @@ old_index = (B/'old_index.html').read_text()
 old_consult = (B/'old_consult.html').read_text()
 old_about = (B/'old_about.html').read_text()
 
-VER = 'v5.8'
+VER = 'v5.9'
 SITE_URL = 'https://kordelee.github.io/hp_dua'  # 지금은 GitHub 계정 주소로 공개 (2026-12-21 Tony). 도메인 연결 때 'https://www.clside.com'으로 바꾸고 CNAME 추가
 EMAIL = 'with0CLSide@gmail.com'  # 2026-12-21 Tony가 알려준 회사 이메일 (적은 그대로)
 MENU = [('services.html','Service','서비스'),('process.html','Process','절차'),('about.html','About','소개'),('contact.html','Contact','문의')]
@@ -531,6 +531,11 @@ contact_t = contact_t[:_ci] + """    <aside>
 contact_t = contact_t.replace('<section class="contact" id="contact" style="padding-top:40px">','<section class="contact m-cform" id="form">',1)
 assert 'm-cform' in contact_t
 contact_t = contact_t.replace('<!-- CONTACT -->','<!-- CONTACT -->\n'+_mc_hero,1)
+# v5.9 (2026-12-21 Tony "메인에서 상담신청 빼줘"): 메인 Contact 사진 아래 간단 신청서는 지우지 말고 주석으로 숨김. 되살리려면 SHOW_MAIN_FORM = True
+SHOW_MAIN_FORM = False
+if not SHOW_MAIN_FORM:
+    _fi = contact_t.index('<section class="contact m-cform" id="form">'); _fj = contact_t.rindex('</section>') + len('</section>')
+    contact_t = contact_t[:_fi] + '<!-- MAIN FORM 메인 상담 신청서 (숨김: 2026-12-21 Tony 요청, build.py의 SHOW_MAIN_FORM = True로 되살림)\n' + contact_t[_fi:_fj].replace('--','&#45;&#45;') + '\n-->' + contact_t[_fj:]
 diag_script = old_index[old_index.index('<script>\nconst Q='):old_index.index('</script>', old_index.index('const Q='))+10].replace("'consult.html?i='","'contact.html?i='").replace("'세무·노무','경영 전략','AI 도입'","'세무·노무','승계·상속','보험·퇴직금','경영 전략','AI 도입'")+'\n'
 # 2026-12-21 Tony: Self Check(자가 진단)도 지우지 말고 주석으로 숨김. 되살리려면 SHOW_DIAG = True
 SHOW_DIAG = False

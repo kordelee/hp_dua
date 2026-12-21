@@ -28,7 +28,7 @@
 
 </head>
 <body>
-<!-- CLSide 시안 v5.8 (화면 배지는 2026-12-21 Tony 요청으로 삭제) -->
+<!-- CLSide 시안 v5.9 (화면 배지는 2026-12-21 Tony 요청으로 삭제) -->
 <header>
   <div class="wrap nav">
     <a class="logo" href="index.html" aria-label="CLSide 메인"><img src="assets/logo/symbol.svg" alt=""><b>CLSide</b></a>
@@ -203,6 +203,7 @@
   </div>
 </section>
 
+<!-- MAIN FORM 메인 상담 신청서 (숨김: 2026-12-21 Tony 요청, build.py의 SHOW_MAIN_FORM = True로 되살림)
 <section class="contact m-cform" id="form">
   <div class="wrap contact-grid">
     <aside>
@@ -213,7 +214,7 @@
         <div><b>상담 시간</b><span class="empty">평일 00:00–00:00</span></div>
       </div>
     </aside>
-<!-- 예전 메인 Contact 왼쪽 (v5.6에서 바꿈)
+<!&#45;&#45; 예전 메인 Contact 왼쪽 (v5.6에서 바꿈)
     <div>
       <span class="label">Contact</span>
       <h2 class="h2" style="margin-top:18px">기업마다 필요한 해법은 다릅니다.<br>먼저 이야기를 들려주세요</h2>
@@ -224,13 +225,13 @@
         <div class="ch"><span>상담 신청서</span><a class="link-u" href="contact.html#form">작성하기 →</a></div>
       </div>
     </div>
--->
+&#45;&#45;>
     <form id="mf" novalidate>
       <div class="f"><label for="n">이름 <i>*</i></label><input id="n" required autocomplete="name"></div>
       <div class="f"><label for="e">이메일 <i>*</i></label><input id="e" type="email" required autocomplete="email" placeholder="name@company.com"></div>
       <div class="f"><label for="p">연락처 <i>*</i></label><input id="p" type="tel" required autocomplete="tel" placeholder="010-0000-0000"></div>
-      <div class="f"><label>관심 분야 <small style="color:var(--ink-3);font-weight:400">(선택, 여러 개 가능)</small></label><div class="chips"><label><input type="checkbox" name="m-svc" value="자금 조달"><span>자금 조달</span></label><label><input type="checkbox" name="m-svc" value="기업 인증"><span>기업 인증</span></label><label><input type="checkbox" name="m-svc" value="정부 지원사업"><span>정부 지원사업</span></label><label><input type="checkbox" name="m-svc" value="재무·세무·노무"><span>재무·세무·노무</span></label><label><input type="checkbox" name="m-svc" value="가업승계·상속"><span>가업승계·상속</span></label><label><input type="checkbox" name="m-svc" value="보험·퇴직금 설계"><span>보험·퇴직금 설계</span></label><label><input type="checkbox" name="m-svc" value="경영 전략"><span>경영 전략</span></label><label><input type="checkbox" name="m-svc" value="AX·AI 전환"><span>AX·AI 전환</span></label><label><input type="checkbox" name="m-svc" value="기타"><span>기타</span></label></div></div>
-      <div class="f"><label for="m-msg">문의 내용 <small style="color:var(--ink-3);font-weight:400">(선택)</small></label><textarea id="m-msg" rows="4" placeholder="궁금한 점이나 상황을 편하게 적어주세요."></textarea></div>
+      <div class="f"><label>관심 분야 <small style="color:var(&#45;&#45;ink-3);font-weight:400">(선택, 여러 개 가능)</small></label><div class="chips"><label><input type="checkbox" name="m-svc" value="자금 조달"><span>자금 조달</span></label><label><input type="checkbox" name="m-svc" value="기업 인증"><span>기업 인증</span></label><label><input type="checkbox" name="m-svc" value="정부 지원사업"><span>정부 지원사업</span></label><label><input type="checkbox" name="m-svc" value="재무·세무·노무"><span>재무·세무·노무</span></label><label><input type="checkbox" name="m-svc" value="가업승계·상속"><span>가업승계·상속</span></label><label><input type="checkbox" name="m-svc" value="보험·퇴직금 설계"><span>보험·퇴직금 설계</span></label><label><input type="checkbox" name="m-svc" value="경영 전략"><span>경영 전략</span></label><label><input type="checkbox" name="m-svc" value="AX·AI 전환"><span>AX·AI 전환</span></label><label><input type="checkbox" name="m-svc" value="기타"><span>기타</span></label></div></div>
+      <div class="f"><label for="m-msg">문의 내용 <small style="color:var(&#45;&#45;ink-3);font-weight:400">(선택)</small></label><textarea id="m-msg" rows="4" placeholder="궁금한 점이나 상황을 편하게 적어주세요."></textarea></div>
       <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="website">
       <label class="agree"><input type="checkbox" id="mag"> [필수] 개인정보 수집·이용 동의 (수집 항목: 이름, 이메일, 연락처, 문의 내용)</label>
       <p class="sf-err" id="mf-msg" role="status"></p>
@@ -242,7 +243,7 @@
       if(!document.getElementById('mag').checked){m.textContent='개인정보 수집·이용 동의가 필요합니다.';return}
       m.textContent='시안입니다. 실제 사이트에서는 여기서 접수되고 담당 컨설턴트가 연락드립니다.'});
     </script>
-<!-- FULL FORM 메인 긴 신청서 (숨김: 2026-12-21 Tony 요청, build.py의 SHOW_FULL_FORM = True로 되살림)
+<!&#45;&#45; FULL FORM 메인 긴 신청서 (숨김: 2026-12-21 Tony 요청, build.py의 SHOW_FULL_FORM = True로 되살림)
     <form onsubmit="event.preventDefault();alert('시안입니다. 실제로 전송되지 않습니다.')">
       <div class="row">
         <div class="f"><label for="n">성함 <i>*</i></label><input id="n" required></div>
@@ -259,10 +260,11 @@
       <label class="agree"><input type="checkbox" required> 개인정보 수집·이용에 동의합니다 (<a href="#" style="text-decoration:underline">내용 보기</a>)</label>
       <button class="btn btn-navy" type="submit" style="width:100%">무료 상담 신청하기 <span class="arrow">→</span></button>
     </form>
--->
+&#45;&#45;>
 
   </div>
 </section>
+-->
 </main>
 <footer class="foot-min"><div class="wrap"><span>© 2025 CLSide Inc. All rights reserved.</span><div class="sns"><a class="sns-i" href="#" aria-label="인스타그램" data-empty title="인스타그램 주소 미입력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a class="sns-i" href="#" aria-label="유튜브" data-empty title="유튜브 주소 미입력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></a><a class="sns-i" href="#" aria-label="카카오톡 채널" data-empty title="카카오톡 채널 주소 미입력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4.5c-4.7 0-8.5 2.9-8.5 6.5 0 2.3 1.6 4.3 3.9 5.5l-.8 3.2 3.6-2.3c.6.1 1.2.1 1.8.1 4.7 0 8.5-2.9 8.5-6.5S16.7 4.5 12 4.5z"/></svg></a><a class="sns-i" href="#" aria-label="텔레그램" data-empty title="텔레그램 주소 미입력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4.5L3 11.3l5.6 2 2 6.2 3.2-3.6 4.6 3.4z"/><path d="M8.6 13.3l9-6.3"/></svg></a></div></div></footer>
 
