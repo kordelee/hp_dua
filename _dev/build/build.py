@@ -10,7 +10,7 @@ old_index = (B/'old_index.html').read_text()
 old_consult = (B/'old_consult.html').read_text()
 old_about = (B/'old_about.html').read_text()
 
-VER = 'v5.9'
+VER = 'v6.0'
 SITE_URL = 'https://kordelee.github.io/hp_dua'  # 지금은 GitHub 계정 주소로 공개 (2026-12-21 Tony). 도메인 연결 때 'https://www.clside.com'으로 바꾸고 CNAME 추가
 EMAIL = 'with0CLSide@gmail.com'  # 2026-12-21 Tony가 알려준 회사 이메일 (적은 그대로)
 MENU = [('services.html','Service','서비스'),('process.html','Process','절차'),('about.html','About','소개'),('contact.html','Contact','문의')]
@@ -27,7 +27,7 @@ def head(title, desc, extra_css=''):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/style.css">
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
+<script>(function(c){{c.add('anim');if(matchMedia('(prefers-reduced-motion: reduce)').matches){{c.add('rm');return}}try{{if(!sessionStorage.getItem('clsIn')){{c.add('enter');sessionStorage.setItem('clsIn','1')}}}}catch(e){{}}}})(document.documentElement.classList)</script>
 {('<style>'+extra_css+'</style>') if extra_css else ''}
 </head>
 '''
@@ -322,14 +322,13 @@ footer.foot-min .wrap{display:flex;justify-content:space-between;align-items:cen
 @keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 @keyframes heroUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 .anim .hero-bg:not(.m-chero) .bgpic{animation:heroZoom 2.8s cubic-bezier(.2,.6,.2,1) both}
-.anim .hero-bg:not(.m-chero) .hero-in > *:not(.hero-grid),.anim .hero-bg:not(.m-chero) .hero-grid > *{animation:heroUp 1.1s cubic-bezier(.2,.6,.2,1) both}
+.anim .hero-bg:not(.m-chero) .hero-in > *:not(.hero-grid):not(h1),.anim .hero-bg:not(.m-chero) .hero-grid > *:not(h1){animation:heroUp 1.1s cubic-bezier(.2,.6,.2,1) both}
 .anim .hero-bg:not(.m-chero) .hero-in > :nth-child(1){animation-delay:.15s}
 .anim .hero-bg:not(.m-chero) .hero-in > :nth-child(2),.anim .hero-grid > :nth-child(1){animation-delay:.3s}
 .anim .hero-bg:not(.m-chero) .hero-in > :nth-child(3),.anim .hero-grid > :nth-child(2){animation-delay:.5s}
 .anim .hero-bg:not(.m-chero) .hero-in > :nth-child(n+4){animation-delay:.65s}
 .hero-bg .bgpic img{will-change:transform}
 .rv{transition:opacity 1s cubic-bezier(.2,.6,.2,1),transform 1s cubic-bezier(.2,.6,.2,1)}
-@media (prefers-reduced-motion: reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}}
 /* 메뉴 밑줄 */
 .nav-links a{position:relative}
 .nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s ease}
@@ -344,6 +343,78 @@ footer.foot-min .wrap{display:flex;justify-content:space-between;align-items:cen
 /* 이메일 링크 밑줄 */
 .c-mail{background:linear-gradient(var(--gold-soft),var(--gold-soft)) left bottom/0 2px no-repeat;transition:color .25s,border-color .25s,background-size .45s}
 .c-mail:hover{background-size:100% 2px}
+/* v6.0 애니메이션 더 많이 (2026-12-22 Tony "좀 더 많이 넣어 주었으면"). 동작 줄이기 설정(.rm)이면 움직임 없이 서서히 나타나기만 */
+/* 첫 방문 막: 아이보리 화면에 로고가 잠깐 보였다가 위로 걷힘 (한 번 방문에 한 번) */
+@keyframes curtainUp{0%{transform:none}100%{transform:translateY(-100%)}}
+@keyframes logoIn{0%{opacity:0;transform:translateY(14px) scale(.92)}100%{opacity:1;transform:none}}
+@keyframes logoOut{to{opacity:0;transform:translateY(-30px)}}
+.enter body::before{content:'';position:fixed;inset:0;z-index:300;background:var(--ivory);animation:curtainUp .9s .75s cubic-bezier(.76,0,.24,1) forwards;pointer-events:none}
+.enter body::after{content:'';position:fixed;left:50%;top:50%;width:92px;height:70px;margin:-35px 0 0 -46px;z-index:301;background:url(assets/logo/symbol.svg) center/contain no-repeat;animation:logoIn .5s .05s ease both,logoOut .45s .7s ease forwards;pointer-events:none}
+.enter .hero-bg .bgpic,.enter .hero-in > *,.enter .hero-grid > *{animation-delay:.95s!important}
+/* 다른 페이지로 갈 때: 화면이 살짝 흐려지며 넘어감 */
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+.anim:not(.enter) body{animation:pageIn .5s ease both}
+.leaving body{opacity:0;transition:opacity .32s ease}
+/* 위쪽 금색 진행 막대 */
+.prog{position:fixed;top:0;left:0;right:0;height:2px;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:120;pointer-events:none}
+/* 헤더: 내려갈 때 숨고, 올라갈 때 나타남 */
+.anim header{transition:background .3s,border-color .3s,transform .45s cubic-bezier(.2,.7,.1,1)}
+.anim header.hide{transform:translateY(-100%)}
+/* 큰 제목: 줄마다 아래에서 밀려 올라옴 */
+.ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.lni{display:block}
+.anim .lm .lni{transform:translateY(108%);transition:transform 1.15s cubic-bezier(.2,.7,.1,1)}
+.anim .lm.in .lni{transform:none}
+.anim .lm .ln:nth-child(2) .lni{transition-delay:.12s}
+.anim .lm .ln:nth-child(3) .lni{transition-delay:.24s}
+.anim .hero-bg .lm .ln:nth-child(1) .lni{transition-delay:.25s}
+.anim .hero-bg .lm .ln:nth-child(2) .lni{transition-delay:.4s}
+.enter .hero-bg .lm .ln:nth-child(1) .lni{transition-delay:1.05s}
+.enter .hero-bg .lm .ln:nth-child(2) .lni{transition-delay:1.2s}
+/* 섹션 라벨: 앞에 금색 선이 그어지며 나타남 */
+.anim .label.lbl::before{content:'';display:inline-block;vertical-align:middle;width:0;height:1px;background:var(--gold);margin-right:0;transition:width .8s .1s cubic-bezier(.2,.7,.1,1),margin .8s .1s}
+.anim .label.lbl.in::before{width:28px;margin-right:12px}
+.anim .label.lbl{opacity:0;transition:opacity .8s}
+.anim .label.lbl.in{opacity:1}
+/* 사진 칸: 아래에서 위로 걷히며 나타남 */
+.anim .acc.rv,.anim .brand-mark.rv{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.anim .acc.rv.in,.anim .brand-mark.rv.in{clip-path:inset(0)}
+/* 단계·서비스 번호: 조금 늦게 옆에서 들어옴 */
+.anim .rv .no{opacity:0;transform:translateX(-18px);transition:opacity .9s .25s,transform .9s .25s cubic-bezier(.2,.7,.1,1)}
+.anim .rv.in .no{opacity:1;transform:none}
+/* 떠오르는 거리 크게 */
+.anim .rv{transform:translateY(44px)}
+.anim .rv.in{transform:none}
+/* 버튼: 빛이 한 번 지나감 */
+.anim .btn{position:relative;overflow:hidden;isolation:isolate}
+.anim .btn::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s ease;z-index:-1;pointer-events:none}
+.anim .btn:hover::after{left:130%}
+/* 메인 서비스 카드: 떠오름 + 그림자 + 번호 금색 */
+.anim .svc-list .svc{transition:transform .45s cubic-bezier(.2,.7,.1,1),box-shadow .45s,background .3s,padding .3s}
+.anim .svc-list .svc:hover{transform:translateY(-8px);box-shadow:0 22px 40px -24px rgba(9,20,40,.45);z-index:2}
+.svc-list .svc:hover .no{color:var(--gold)}
+/* 서비스 상세 줄: 마우스를 올리면 번호가 금색으로 채워짐 */
+.sd .no{transition:color .4s}
+.sd:hover .no{color:var(--gold)}
+/* 사진 배경 섹션: PC에서 배경이 고정된 채 글이 지나감 */
+@media (min-width:1200px) and (hover:hover){.anim:not(.rm) .svc-sec,.anim:not(.rm) .about-bg,.anim:not(.rm) .process{background-attachment:fixed}}
+/* 메인 첫 화면 아래 스크롤 안내 */
+.scroll-cue{position:absolute;right:max(24px,calc((100vw - 1176px)/2));bottom:36px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--gold-soft);font-size:11px;letter-spacing:.24em}
+.scroll-cue i{position:relative;display:block;width:1px;height:64px;background:rgba(229,208,155,.25);overflow:hidden}
+.scroll-cue i::after{content:'';position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--gold-soft);animation:cue 1.8s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes cue{to{top:100%}}
+@media (max-width:767px){.scroll-cue{display:none}}
+/* 입력칸: 누르면 밑줄이 금색으로 */
+.f input,.f textarea{transition:border-color .3s}
+.f input:focus,.f textarea:focus{border-color:var(--gold)!important;outline:none}
+/* 동작 줄이기: 움직임은 빼고 서서히 나타나기만 */
+.rm .rv,.rm .rv.in,.rm .lm .lni,.rm .rv .no{transform:none!important}
+.rm .acc.rv,.rm .brand-mark.rv{clip-path:none!important;opacity:0;transition:opacity 1s}
+.rm .acc.rv.in,.rm .brand-mark.rv.in{opacity:1}
+.rm .hero-bg .bgpic{animation:none!important}
+.rm .hero-in > *,.rm .hero-grid > *{animation-name:pageIn!important}
+.rm .scroll-cue i::after{animation:none}
+.rm header.hide{transform:none}
 /* v2.4 메인 Service 배경을 Why CLSide(아이보리)와 다른 웜 아이보리로 */
 .svc-sec{background:linear-gradient(rgba(243,241,234,.86),rgba(243,241,234,.9)),url(assets/images/service_1920_1080.webp) center/cover no-repeat}
 @media (min-width:1921px){.svc-sec{background-image:linear-gradient(rgba(243,241,234,.86),rgba(243,241,234,.9)),url(assets/images/service_2560_1440.webp)}}
@@ -420,24 +491,54 @@ document.querySelectorAll('.acc').forEach(acc=>{const ps=[...acc.querySelectorAl
   const open=p=>ps.forEach(x=>{const on=x===p;x.classList.toggle('open',on);x.setAttribute('aria-expanded',on)});
   ps.forEach(p=>{p.addEventListener('click',()=>open(p));p.addEventListener('mouseenter',()=>{if(matchMedia('(min-width:768px)').matches)open(p)})})});
 
-// 스크롤 시 천천히 떠오르기 (v5.8: 섹션의 라벨·제목·글·카드에 자동으로 붙이고, 같은 줄은 조금씩 늦게)
-const ANIM=document.documentElement.classList.contains('anim');
-if(ANIM){const SEL='.label,h2,.h2,.lead,.svc,.acc,.st,.fig,.pd,.v,.sd,.case-mini,.svc-jump,.faq > *,form,aside,.c-side,.vm,.brand-mark,.big,.sub,.m-chero .hero-in > *';
-  const first=document.querySelector('main > section');
-  const picked=[...document.querySelectorAll('main '+SEL.split(',').join(',main '))].filter(el=>!(first&&first.classList.contains('hero-bg')&&first.contains(el)));
+// v6.0 움직임 (2026-12-22): 줄 단위 제목, 라벨 선, 사진 걷힘, 헤더 숨김, 진행 막대, 페이지 전환
+const ROOT=document.documentElement,ANIM=ROOT.classList.contains('anim'),MOTION=ANIM&&!ROOT.classList.contains('rm');
+const heroFirst=(()=>{const f=document.querySelector('main > section');return f&&f.classList.contains('hero-bg')?f:null})();
+if(ANIM){
+  // 큰 제목을 줄마다 나눔
+  document.querySelectorAll('.hero-bg h1, main h2.h2').forEach(h=>{
+    h.innerHTML=h.innerHTML.split(/<br\\s*\\/?>/i).map(x=>'<span class="ln"><span class="lni">'+x.trim()+'</span></span>').join('');h.classList.add('lm')});
+  // 첫 화면 제목·라벨은 바로 시작
+  if(heroFirst)requestAnimationFrame(()=>requestAnimationFrame(()=>heroFirst.querySelectorAll('.lm').forEach(h=>h.classList.add('in'))));
+  document.querySelectorAll('main .label').forEach(l=>{l.classList.add('lbl');if(heroFirst&&heroFirst.contains(l))setTimeout(()=>l.classList.add('in'),ROOT.classList.contains('enter')?1000:150)});
+  const SEL='.lead,.svc,.acc,.st,.fig,.pd,.v,.sd,.case-mini,.svc-jump,.faq > *,form,aside,.c-side,.vm,.brand-mark,.big,.sub,.m-chero .hero-in > *:not(h1):not(.label),.c-mail,.c-co';
+  const picked=[...document.querySelectorAll(SEL.split(',').map(x=>'main '+x).join(','))].filter(el=>!(heroFirst&&heroFirst.contains(el))&&!el.classList.contains('lm')&&!el.classList.contains('label'));
   const set=new Set(picked);
   picked.forEach(el=>{let p=el.parentElement,inside=false;while(p&&p!==document.body){if(set.has(p)||p.classList.contains('rv')){inside=true;break}p=p.parentElement}
     if(!inside)el.classList.add('rv')});
-  const groups=new Map();document.querySelectorAll('main .rv').forEach(el=>{const k=el.parentElement;groups.set(k,(groups.get(k)||0)+1);const i=groups.get(k)-1;if(i)el.style.transitionDelay=Math.min(i,5)*.09+'s'})}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('in');io.unobserve(el);
-  setTimeout(()=>{el.classList.remove('rv','in');el.style.transitionDelay=''},1700)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv').forEach(el=>{if(ANIM)io.observe(el);else el.classList.remove('rv')});
+  const groups=new Map();document.querySelectorAll('main .rv').forEach(el=>{const k=el.parentElement;groups.set(k,(groups.get(k)||0)+1);const i=groups.get(k)-1;if(i)el.style.transitionDelay=Math.min(i,5)*.11+'s'});
+  // 메인 첫 화면 스크롤 안내
+  if(heroFirst&&document.querySelector('.bgpic[data-season]')){const a=document.createElement('a');a.className='scroll-cue';a.href='#'+((heroFirst.nextElementSibling||{}).id||'');a.setAttribute('aria-label','아래로');a.innerHTML='<span>SCROLL</span><i></i>';
+    a.addEventListener('click',e=>{e.preventDefault();const n=heroFirst.nextElementSibling;if(n)scrollTo({top:n.offsetTop-60,behavior:MOTION?'smooth':'auto'})});heroFirst.appendChild(a)}
+}
+// 사진이 걷히는 칸은 자기 자신이 잘려 있어 감지가 안 되므로 부모를 지켜본다
+const watch=new Map();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);(watch.get(e.target)||[]).forEach(el=>{el.classList.add('in');
+  if(el.classList.contains('rv'))setTimeout(()=>{el.classList.remove('rv','in');el.style.transitionDelay=''},2400)})}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv, main .lm, main .label.lbl').forEach(el=>{if(heroFirst&&heroFirst.contains(el))return;if(!ANIM){el.classList.remove('rv');return}
+  const t=el.matches('.acc,.brand-mark')?el.parentElement:el;if(!watch.has(t)){watch.set(t,[]);io.observe(t)}watch.get(t).push(el)});
 
-// 사진 배경이 스크롤보다 조금 느리게 움직임 (첫 화면·Contact 사진)
-if(ANIM){const pics=[...document.querySelectorAll('.hero-bg .bgpic img')];let tick=false;
-  const par=()=>{tick=false;const vh=innerHeight;pics.forEach(img=>{const r=img.closest('.hero-bg').getBoundingClientRect();
-    if(r.bottom<0||r.top>vh)return;const p=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/vh));img.style.transform='translate3d(0,'+(p*36).toFixed(1)+'px,0) scale(1.1)'})};
-  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});addEventListener('resize',par);par()}
+if(MOTION){
+  // 사진 배경이 스크롤보다 조금 느리게 (첫 화면·Contact 사진)
+  const pics=[...document.querySelectorAll('.hero-bg .bgpic img')];
+  const prog=document.createElement('div');prog.className='prog';document.body.appendChild(prog);
+  let tick=false,lastY=scrollY;
+  const frame=()=>{tick=false;const vh=innerHeight,y=scrollY;
+    pics.forEach(img=>{const r=img.closest('.hero-bg').getBoundingClientRect();
+      if(r.bottom<0||r.top>vh)return;const p=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/vh));img.style.transform='translate3d(0,'+(p*60).toFixed(1)+'px,0) scale(1.14)'});
+    const max=document.documentElement.scrollHeight-vh;prog.style.transform='scaleX('+(max>0?y/max:0).toFixed(4)+')';
+    if(!document.getElementById('overlay').classList.contains('open')){if(y>lastY+4&&y>(solidAt>0?solidAt:200))hd.classList.add('hide');else if(y<lastY-4||y<120)hd.classList.remove('hide')}
+    lastY=y};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
+}
+if(ANIM){
+  // 다른 페이지로 갈 때 살짝 흐려지며 넘어감
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank')return;
+    const h=a.getAttribute('href');if(!h||h[0]==='#'||/^(mailto|tel|javascript):/i.test(h))return;
+    const u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;
+    e.preventDefault();ROOT.classList.add('leaving');setTimeout(()=>{location.href=a.href},320)});
+  addEventListener('pageshow',e=>{if(e.persisted)ROOT.classList.remove('leaving')});
+}
 // 실적 숫자: 화면에 보이면 0부터 목표 숫자까지 올라감 (움직임 줄이기 설정이면 바로 최종값)
 (()=>{const els=document.querySelectorAll('.cnt');if(!els.length)return;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
